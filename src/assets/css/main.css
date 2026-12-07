@@ -200,10 +200,11 @@ html[data-mode='light'] {
 }
 .prompt-field {
   caret-color: var(--color-content);
-  scrollbar-width: none;
 }
-.prompt-field::-webkit-scrollbar {
-  display: none;
+/* Avec « Toujours afficher les barres de défilement », la barre prend de la largeur : le calque la réserve aussi pour couper aux mêmes endroits. */
+.prompt-field,
+.prompt-layer {
+  scrollbar-gutter: stable;
 }
 .prompt-field::placeholder {
   -webkit-text-fill-color: var(--color-muted);
