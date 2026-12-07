@@ -128,10 +128,13 @@ export const useTerminalsStore = defineStore('terminals', () => {
     const shortcuts = useShortcutsStore()
     const term = new Terminal({
       allowTransparency: true,
+      // Pas de macOptionIsMeta (monocode l'active) : en AZERTY, ⌥ sert à taper | [ ] { } ~.
       cursorBlink: true,
-      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-      fontSize: 13,
-      lineHeight: 1.2,
+      cursorStyle: 'bar',
+      cursorInactiveStyle: 'outline',
+      fontFamily: '"SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, "Liberation Mono", monospace',
+      fontSize: 12,
+      lineHeight: 1.15,
       scrollback: SCROLLBACK,
       theme: theme(),
     })
@@ -305,6 +308,7 @@ export function theme(): ITheme {
     cursorAccent: color('var(--color-canvas)'),
     selectionBackground: color('color-mix(in srgb, var(--color-accent) 28%, transparent)'),
     selectionForeground: color('var(--color-content)'),
+    selectionInactiveBackground: color('color-mix(in srgb, var(--color-content) 10%, transparent)'),
     black, red, green, yellow, blue, magenta, cyan, white,
     brightBlack, brightRed, brightGreen, brightYellow, brightBlue, brightMagenta, brightCyan, brightWhite,
   }

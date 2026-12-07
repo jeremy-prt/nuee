@@ -171,6 +171,7 @@ onBeforeUnmount(() => observer?.disconnect())
         class="relative min-h-0 min-w-0 flex-1"
         :class="index > 0 && (group?.direction === 'down' ? 'border-t border-stroke' : 'border-s border-stroke')"
         @focusin="terminals.active[chat.id] = shell.key"
+        @mousedown="terminals.focus(shell.key)"
       >
         <div :ref="(element) => bind(shell.key, element)" class="terminal-host absolute inset-0 p-2 pe-1" />
       </div>
